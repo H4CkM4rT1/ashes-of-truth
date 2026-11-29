@@ -20,9 +20,23 @@ var attack_cooldown_timer: float = 0.0
 @export var shake_strength: float = 4.0
 @export var shake_duration: float = 0.15
 var shake_timer: float = 0.0
+@export var max_health: int = 100
+var health: int
+@export var invulnerability_duration: float = 0.8
+var invulnerability_timer: float = 0.0
+var is_invulnerable: bool = false
+@onready var sprite: Sprite2D = $Sprite2D
+@export var blink_interval: float = 0.1
+var blink_timer: float = 0.0
+var is_dead: bool = false
 
+func _ready():
+	health = max_health
+	print(health)
 
 func _physics_process(delta):
+	if is_dead:
+		return
 	if cooldown_timer > 0:
 		cooldown_timer -= delta
 	if attack_cooldown_timer > 0:
@@ -61,15 +75,27 @@ func _physics_process(delta):
 	if shake_timer > 0:
 		shake_timer -= delta
 		var shake_x: float = randf_range(-shake_strength, shake_strength)
-		var shake_y: float = randf_range(shake_strength, -shake_strength)
+		var shake_y: float = randf_range(-shake_strength, shake_strength)
 		camera.offset = Vector2(shake_x, shake_y)
 	else:
 		camera.offset = Vector2.ZERO
+	
+	if is_invulnerable:
+		invulnerability_timer -= delta
+	
+		if invulnerability_timer <= 0:
+			is_invulnerable = false
+			invulnerability_timer = 0.0
+	
+	update_invulnerability_visual(delta)
 
 	move_and_slide()
 
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
+	if is_dead:
+		return
+	
 	var enemy = area.get_parent()
 	
 	if enemy.has_method("take_damage"):
@@ -84,3 +110,46 @@ func hit_stop():
 
 func screen_shake():
 	shake_timer = shake_duration
+
+func take_damage(amount: int):
+	if is_invulnerable or is_dead:
+		return
+	health = maxi(health - amount, 0)
+	print(health)
+	
+	if health <= 0:
+		die()
+	
+	else:
+		start_invulnerability()
+
+func start_invulnerability():
+	is_invulnerable = true
+	invulnerability_timer = invulnerability_duration
+
+func update_invulnerability_visual(delta: float):
+	if is_invulnerable:
+		blink_timer -= delta
+		
+		if blink_timer <= 0:
+			if sprite.modulate.a == 1.0:
+				sprite.modulate.a = 0.3
+			else:
+				sprite.modulate.a = 1.0
+			
+			blink_timer = blink_interval
+	else:
+		sprite.modulate.a = 1.0
+		blink_timer = 0.0
+
+func die():
+	is_dead = true
+	is_dashing = false
+	is_attacking = false
+	is_invulnerable = false
+	velocity = Vector2.ZERO
+	attack_hitbox.set_deferred("monitoring", false)
+	sprite.modulate = Color.GRAY
+	print("Player defeated")
+	shake_timer = 0.0
+	camera.offset = Vector2.ZERO

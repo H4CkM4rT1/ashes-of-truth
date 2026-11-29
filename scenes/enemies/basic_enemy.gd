@@ -22,7 +22,7 @@ var player: CharacterBody2D
 var current_state: State = State.IDLE
 @export var windup_duration: float = 0.4
 @export var attack_duration: float = 0.15
-@export var recovery_duration: float = 0.6
+@export var recovery_duration: float = 0.60
 @export var attack_damage: int = 10
 var state_timer: float = 0.0
 @export var windup_color: Color = Color.YELLOW
@@ -122,11 +122,9 @@ func change_state(new_state: State):
 
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
-	print("Impacto detectado")
 	
 	var target = area.get_parent()
-	print(target.name)
 	
 	if target.is_in_group("player"):
-		print("Player hurt")
+		target.take_damage(attack_damage)
 		
