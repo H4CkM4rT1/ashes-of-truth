@@ -9,6 +9,9 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k0akp"]
 size = Vector2(70.875, 51)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtqtc"]
+size = Vector2(32, 32)
+
 [node name="Knight" type="CharacterBody2D" unique_id=1275033015 groups=["player"]]
 collision_layer = 2
 collision_mask = 5
@@ -33,5 +36,13 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=991748067]
 position = Vector2(51.4375, 0.5)
 shape = SubResource("RectangleShape2D_k0akp")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=302255379]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=905662036]
+shape = SubResource("RectangleShape2D_rtqtc")
 
 [connection signal="area_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_area_entered"]
