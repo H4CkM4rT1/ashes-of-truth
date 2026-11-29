@@ -10,7 +10,6 @@ var knockback_velocity: Vector2 = Vector2.ZERO
 
 func _ready():
 	health = max_health
-	print(health)
 	original_color = sprite.modulate
 	
 func take_damage(amount: int, attacker_position: Vector2):
@@ -23,7 +22,6 @@ func take_damage(amount: int, attacker_position: Vector2):
 		var knockback_direction: Vector2 = (global_position - attacker_position).normalized()
 		knockback_velocity = (knockback_direction * knockback_force)
 		hit_flash()
-		print(knockback_velocity)
 
 
 func hit_flash():

@@ -71,11 +71,8 @@ func _physics_process(delta):
 
 func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	var enemy = area.get_parent()
-	print("Impacto detectado")
-	print(area.name)
 	
 	if enemy.has_method("take_damage"):
-		print("menos vida")
 		enemy.take_damage(attack_damage, global_position)
 		hit_stop()
 		screen_shake()
