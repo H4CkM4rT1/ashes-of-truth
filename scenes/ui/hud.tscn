@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bfq1t3lfu0ksc"]
+
+[ext_resource type="Script" uid="uid://baad1q46hxri8" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gss2c"]
+bg_color = Color(0.16078432, 0.14509805, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h022r"]
+bg_color = Color(0.61960787, 0.20392157, 0.23137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x15ge"]
+bg_color = Color(0.16078432, 0.14509805, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0akp"]
+bg_color = Color(0.76862746, 0.6666667, 0.4509804, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=2085452831 groups=["player"]]
+script = ExtResource("1_0mwgc")
+
+[node name="MainControl" type="Control" parent="." unique_id=28798511]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MainControl" unique_id=1714710165]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 264.0
+offset_bottom = 48.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_gss2c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h022r")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="MainControl/HealthBar" unique_id=1975948232]
+layout_mode = 0
+offset_right = 241.0
+offset_bottom = 23.0
+text = "100 / 100 HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DashBar" type="ProgressBar" parent="MainControl" unique_id=262186698]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 174.0
+offset_bottom = 66.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_x15ge")
+theme_override_styles/fill = SubResource("StyleBoxFlat_k0akp")
+max_value = 1.0
+value = 1.0
+show_percentage = false

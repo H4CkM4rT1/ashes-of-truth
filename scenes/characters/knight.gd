@@ -1,4 +1,5 @@
 extends CharacterBody2D
+signal health_changed(current_health: int, maximum_health: int)
 
 var speed: float = 150.0
 var last_direction: Vector2 = Vector2.DOWN
@@ -115,7 +116,7 @@ func take_damage(amount: int):
 	if is_invulnerable or is_dead:
 		return
 	health = maxi(health - amount, 0)
-	print(health)
+	health_changed.emit(health, max_health)
 	
 	if health <= 0:
 		die()
@@ -153,3 +154,12 @@ func die():
 	print("Player defeated")
 	shake_timer = 0.0
 	camera.offset = Vector2.ZERO
+
+func get_dash_progress() -> float:
+	if is_dashing:
+		return 0.0
+	if dash_cooldown <= 0:
+		return 1.0
+	var progress: float = 1.0 - (cooldown_timer / dash_cooldown)
+	return clampf(progress, 0.0, 1.0)
+	
