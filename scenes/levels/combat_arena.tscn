@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://v4ahoc6x8nmo"]
+
+[ext_resource type="PackedScene" uid="uid://3ypsm2tv8h63" path="res://scenes/enviroment/wall.tscn" id="1_4wvfb"]
+[ext_resource type="PackedScene" uid="uid://cloke0v6j3d47" path="res://scenes/characters/knight.tscn" id="2_f572d"]
+[ext_resource type="PackedScene" uid="uid://bnp2suyuroffo" path="res://scenes/enviroment/pillars.tscn" id="2_nx8ig"]
+[ext_resource type="PackedScene" uid="uid://bfq1t3lfu0ksc" path="res://scenes/ui/hud.tscn" id="3_nx8ig"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_k0akp"]
+vertices = PackedVector2Array(228, 164, 359.8672, 229.02344, -363.71094, 229.96875, 156, 164, -156, 164, 156, 92, -228, 164, 228, -92, 228, -164, 357.10938, -231.89063, -357.27344, -228.10156, 156, -164, -228, 92, -156, 92, 156, -92, -156, -92, -156, -164, -228, -164, -228, -92, 228, 92)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(6, 4, 2), PackedInt32Array(7, 8, 9, 1), PackedInt32Array(10, 9, 8, 11), PackedInt32Array(6, 2, 10, 12), PackedInt32Array(5, 4, 13, 14), PackedInt32Array(15, 11, 14, 13), PackedInt32Array(11, 15, 16), PackedInt32Array(10, 11, 16), PackedInt32Array(10, 16, 17), PackedInt32Array(13, 12, 10, 18), PackedInt32Array(14, 7, 1, 19), PackedInt32Array(1, 0, 19), PackedInt32Array(14, 19, 5), PackedInt32Array(18, 15, 13), PackedInt32Array(18, 10, 17)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-377, -248, -384, 250, 380, 249, 377, -252)])
+parsed_geometry_type = 1
+parsed_collision_mask = 4294967041
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation_geometry"
+agent_radius = 20.0
+
+[node name="CombatArena" type="Node2D" unique_id=1085968171]
+
+[node name="Enviroment" type="Node2D" parent="." unique_id=1094047162 groups=["navigation_geometry"]]
+
+[node name="Wall" parent="Enviroment" unique_id=1441643141 instance=ExtResource("1_4wvfb")]
+position = Vector2(-320, -272)
+
+[node name="Wall2" parent="Enviroment" unique_id=1839293525 instance=ExtResource("1_4wvfb")]
+position = Vector2(-192, -272)
+
+[node name="Wall3" parent="Enviroment" unique_id=1301321052 instance=ExtResource("1_4wvfb")]
+position = Vector2(-64, -272)
+
+[node name="Wall4" parent="Enviroment" unique_id=514891184 instance=ExtResource("1_4wvfb")]
+position = Vector2(64, -272)
+
+[node name="Wall5" parent="Enviroment" unique_id=155325832 instance=ExtResource("1_4wvfb")]
+position = Vector2(192, -272)
+
+[node name="Wall6" parent="Enviroment" unique_id=1364204161 instance=ExtResource("1_4wvfb")]
+position = Vector2(320, -272)
+
+[node name="Wall7" parent="Enviroment" unique_id=1914478871 instance=ExtResource("1_4wvfb")]
+position = Vector2(-400, -192)
+rotation = 1.5707964
+
+[node name="Wall8" parent="Enviroment" unique_id=821684921 instance=ExtResource("1_4wvfb")]
+position = Vector2(-400, -64)
+rotation = 1.5707964
+
+[node name="Wall9" parent="Enviroment" unique_id=950683974 instance=ExtResource("1_4wvfb")]
+position = Vector2(-400, 64)
+rotation = 1.5707964
+
+[node name="Wall10" parent="Enviroment" unique_id=166934312 instance=ExtResource("1_4wvfb")]
+position = Vector2(-400, 192)
+rotation = 1.5707964
+
+[node name="Wall11" parent="Enviroment" unique_id=1471414296 instance=ExtResource("1_4wvfb")]
+position = Vector2(400, 192)
+rotation = 1.5707964
+
+[node name="Wall12" parent="Enviroment" unique_id=459084007 instance=ExtResource("1_4wvfb")]
+position = Vector2(400, 64)
+rotation = 1.5707964
+
+[node name="Wall13" parent="Enviroment" unique_id=1108161863 instance=ExtResource("1_4wvfb")]
+position = Vector2(400, -64)
+rotation = 1.5707964
+
+[node name="Wall14" parent="Enviroment" unique_id=264268985 instance=ExtResource("1_4wvfb")]
+position = Vector2(400, -192)
+rotation = 1.5707964
+
+[node name="Wall15" parent="Enviroment" unique_id=476522432 instance=ExtResource("1_4wvfb")]
+position = Vector2(320, 272)
+
+[node name="Wall16" parent="Enviroment" unique_id=1225408962 instance=ExtResource("1_4wvfb")]
+position = Vector2(192, 272)
+
+[node name="Wall17" parent="Enviroment" unique_id=1337840768 instance=ExtResource("1_4wvfb")]
+position = Vector2(64, 272)
+
+[node name="Wall18" parent="Enviroment" unique_id=1624365081 instance=ExtResource("1_4wvfb")]
+position = Vector2(-64, 272)
+
+[node name="Wall19" parent="Enviroment" unique_id=1994593451 instance=ExtResource("1_4wvfb")]
+position = Vector2(-192, 272)
+
+[node name="Wall20" parent="Enviroment" unique_id=37981537 instance=ExtResource("1_4wvfb")]
+position = Vector2(-320, 272)
+
+[node name="Pillars" parent="Enviroment" unique_id=81039324 instance=ExtResource("2_nx8ig")]
+position = Vector2(-400, -272)
+
+[node name="Pillars2" parent="Enviroment" unique_id=1406459582 instance=ExtResource("2_nx8ig")]
+position = Vector2(400, -272)
+
+[node name="Pillars3" parent="Enviroment" unique_id=644751878 instance=ExtResource("2_nx8ig")]
+position = Vector2(400, 272)
+
+[node name="Pillars4" parent="Enviroment" unique_id=1827231671 instance=ExtResource("2_nx8ig")]
+position = Vector2(-400, 272)
+
+[node name="Pillars5" parent="Enviroment" unique_id=650847699 instance=ExtResource("2_nx8ig")]
+position = Vector2(-192, -128)
+
+[node name="Pillars6" parent="Enviroment" unique_id=1810509768 instance=ExtResource("2_nx8ig")]
+position = Vector2(192, -128)
+
+[node name="Pillars7" parent="Enviroment" unique_id=1184479688 instance=ExtResource("2_nx8ig")]
+position = Vector2(192, 128)
+
+[node name="Pillars8" parent="Enviroment" unique_id=1559132245 instance=ExtResource("2_nx8ig")]
+position = Vector2(-192, 128)
+
+[node name="Floor" type="Polygon2D" parent="Enviroment" unique_id=1836442946]
+z_index = -1
+color = Color(0.16685283, 0.16685283, 0.16685283, 1)
+polygon = PackedVector2Array(-384, -256, 384, -256, 384, 256, -384, 256)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1532160862]
+
+[node name="Knight" parent="." unique_id=1275033015 instance=ExtResource("2_f572d")]
+
+[node name="HUD" parent="." unique_id=2085452831 instance=ExtResource("3_nx8ig")]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=575229084 groups=["navigation_geometry"]]
+navigation_polygon = SubResource("NavigationPolygon_k0akp")

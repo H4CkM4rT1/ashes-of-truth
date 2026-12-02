@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bnp2suyuroffo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x15ge"]
+size = Vector2(32, 32)
+
+[node name="Pillars" type="StaticBody2D" unique_id=81039324]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1859183535]
+shape = SubResource("RectangleShape2D_x15ge")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1370771757]
+color = Color(0.46666667, 0.45490196, 0.47843137, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://h1qfhd1n378e" path="res://scenes/enemies/training_dummy.tscn" id="2_yautc"]
 [ext_resource type="PackedScene" uid="uid://de6a4d0r0dsbp" path="res://scenes/enemies/basic_enemy.tscn" id="3_fr1um"]
 [ext_resource type="PackedScene" uid="uid://bfq1t3lfu0ksc" path="res://scenes/ui/hud.tscn" id="4_v45ci"]
+[ext_resource type="PackedScene" uid="uid://3ypsm2tv8h63" path="res://scenes/enviroment/wall.tscn" id="5_48ne7"]
 
 [node name="TestLevel" type="Node2D" unique_id=1252625031]
 
@@ -16,3 +17,6 @@ position = Vector2(540, 210)
 [node name="BasicEnemy" parent="." unique_id=2019871353 instance=ExtResource("3_fr1um")]
 
 [node name="HUD" parent="." unique_id=2085452831 instance=ExtResource("4_v45ci")]
+
+[node name="Wall" parent="." unique_id=1441643141 instance=ExtResource("5_48ne7")]
+position = Vector2(189, 406)

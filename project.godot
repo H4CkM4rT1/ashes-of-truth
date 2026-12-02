@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ashes of Truth"
-run/main_scene="uid://dupqedq3v7kvh"
+run/main_scene="uid://v4ahoc6x8nmo"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -22,7 +22,7 @@ window/stretch/aspect="expand"
 
 [editor]
 
-movie_writer/movie_file="C:/Users/marti/OneDrive/Documentos/GitHub/ashes-of-truth/Videos/grabacion2.avi"
+movie_writer/movie_file="C:/Users/marti/OneDrive/Documentos/GitHub/ashes-of-truth/Videos/grabacion3.avi"
 
 [editor_plugins]
 
