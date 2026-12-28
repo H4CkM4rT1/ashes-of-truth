@@ -32,14 +32,17 @@ var state_color: Color
 var is_flashing: bool = false
 @onready var attack_hitbox: Area2D = $AttackHitbox
 var attack_direction: Vector2 = Vector2.ZERO
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
+@export var path_update_interval: float = 0.2
+var path_update_timer: float = 0.0
 
-func _ready():
+func _ready() -> void:
 	health = max_health
 	original_color = sprite.modulate
 	player = get_tree().get_first_node_in_group("player")
 	state_color = original_color
 	
-func take_damage(amount: int, attacker_position: Vector2):
+func take_damage(amount: int, attacker_position: Vector2) -> void:
 	health -= amount
 	
 	if health <= 0:
@@ -51,20 +54,19 @@ func take_damage(amount: int, attacker_position: Vector2):
 		hit_flash()
 
 
-func hit_flash():
+func hit_flash() -> void:
 	is_flashing = true
 	sprite.modulate = Color.WHITE
 	await get_tree().create_timer(0.1).timeout
 	is_flashing = false
 	sprite.modulate = state_color
 	
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	if state_timer > 0:
 		state_timer -= delta
 	var chase_velocity: Vector2 = Vector2.ZERO
 	if is_instance_valid(player):
 		var distance: float = player.global_position.distance_to(global_position)
-		var direction: Vector2 = global_position.direction_to(player.global_position)
 		
 		match current_state:
 			State.IDLE:
@@ -74,7 +76,7 @@ func _physics_process(delta):
 				if distance > detection_range:
 					change_state(State.IDLE)
 				elif distance > attack_range:
-					chase_velocity = direction * speed
+					chase_velocity = get_navigation_direction(delta) * speed
 				else:
 					change_state(State.WINDUP)
 			State.WINDUP:
@@ -92,7 +94,7 @@ func _physics_process(delta):
 	
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
 	
-func change_state(new_state: State):
+func change_state(new_state: State) -> void:
 	if current_state == new_state:
 		return
 	
@@ -113,6 +115,10 @@ func change_state(new_state: State):
 		State.RECOVERY:
 			state_timer = recovery_duration
 			state_color = recovery_color
+		State.CHASE:
+			state_timer = 0.0
+			state_color = original_color
+			path_update_timer = 0.0
 		_:
 			state_timer = 0.0
 			state_color = original_color
@@ -127,4 +133,20 @@ func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 	
 	if target.is_in_group("player"):
 		target.take_damage(attack_damage)
-		
+
+func get_navigation_direction(delta: float) -> Vector2:
+	if NavigationServer2D.map_get_iteration_id(navigation_agent.get_navigation_map()) == 0:
+		return Vector2.ZERO
+	
+	path_update_timer -= delta
+	
+	if path_update_timer <= 0.0:
+		navigation_agent.target_position = player.global_position
+		path_update_timer = path_update_interval
+	
+	if navigation_agent.is_navigation_finished():
+		return Vector2.ZERO
+	
+	var next_position: Vector2 = navigation_agent.get_next_path_position()
+	
+	return global_position.direction_to(next_position)

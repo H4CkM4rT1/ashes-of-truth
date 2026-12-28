@@ -3,7 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://3ypsm2tv8h63" path="res://scenes/enviroment/wall.tscn" id="1_4wvfb"]
 [ext_resource type="PackedScene" uid="uid://cloke0v6j3d47" path="res://scenes/characters/knight.tscn" id="2_f572d"]
 [ext_resource type="PackedScene" uid="uid://bnp2suyuroffo" path="res://scenes/enviroment/pillars.tscn" id="2_nx8ig"]
+[ext_resource type="PackedScene" uid="uid://de6a4d0r0dsbp" path="res://scenes/enemies/basic_enemy.tscn" id="3_2wh6m"]
 [ext_resource type="PackedScene" uid="uid://bfq1t3lfu0ksc" path="res://scenes/ui/hud.tscn" id="3_nx8ig"]
+[ext_resource type="Script" uid="uid://b0ipm4weowglq" path="res://scenes/levels/enemy_spawner.gd" id="6_2wh6m"]
+[ext_resource type="Script" uid="uid://x360gdp4j8fb" path="res://scenes/levels/wave_manager.gd" id="7_btjph"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_k0akp"]
 vertices = PackedVector2Array(228, 164, 359.8672, 229.02344, -363.71094, 229.96875, 156, 164, -156, 164, 156, 92, -228, 164, 228, -92, 228, -164, 357.10938, -231.89063, -357.27344, -228.10156, 156, -164, -228, 92, -156, 92, 156, -92, -156, -92, -156, -164, -228, -164, -228, -92, 228, 92)
@@ -118,9 +121,42 @@ polygon = PackedVector2Array(-384, -256, 384, -256, 384, 256, -384, 256)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1532160862]
 
+[node name="BasicEnemy" parent="Enemies" unique_id=338982115 instance=ExtResource("3_2wh6m")]
+position = Vector2(-298, -172)
+
+[node name="BasicEnemy2" parent="Enemies" unique_id=1001681638 instance=ExtResource("3_2wh6m")]
+position = Vector2(-300, 124)
+
+[node name="BasicEnemy3" parent="Enemies" unique_id=560717598 instance=ExtResource("3_2wh6m")]
+position = Vector2(261, -196)
+
+[node name="BasicEnemy4" parent="Enemies" unique_id=1580672628 instance=ExtResource("3_2wh6m")]
+position = Vector2(282, 118)
+
 [node name="Knight" parent="." unique_id=1275033015 instance=ExtResource("2_f572d")]
 
 [node name="HUD" parent="." unique_id=2085452831 instance=ExtResource("3_nx8ig")]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=575229084 groups=["navigation_geometry"]]
 navigation_polygon = SubResource("NavigationPolygon_k0akp")
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=1586691339]
+script = ExtResource("6_2wh6m")
+enemy_scene = ExtResource("3_2wh6m")
+
+[node name="SpawnPoints" type="Node2D" parent="EnemySpawner" unique_id=1836530518]
+
+[node name="Spawn1" type="Marker2D" parent="EnemySpawner/SpawnPoints" unique_id=160639495]
+position = Vector2(-320, -192)
+
+[node name="Spawn2" type="Marker2D" parent="EnemySpawner/SpawnPoints" unique_id=756943091]
+position = Vector2(320, -192)
+
+[node name="Spawn3" type="Marker2D" parent="EnemySpawner/SpawnPoints" unique_id=490302062]
+position = Vector2(-320, 192)
+
+[node name="Spawn4" type="Marker2D" parent="EnemySpawner/SpawnPoints" unique_id=11884276]
+position = Vector2(320, 192)
+
+[node name="WaveManager" type="Node" parent="." unique_id=172362385]
+script = ExtResource("7_btjph")
