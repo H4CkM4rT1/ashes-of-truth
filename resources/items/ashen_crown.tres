@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://drflsojm0asmx"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_bpxdl"]
+
+[resource]
+script = ExtResource("1_bpxdl")
+item_name = "Ashen Crown"
+description = "Increase max health by 100"
+rarity = 4
+price = 100
+effect = 1
+amount = 100
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

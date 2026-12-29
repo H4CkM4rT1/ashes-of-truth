@@ -59,3 +59,22 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_k0akp")
 max_value = 1.0
 value = 1.0
 show_percentage = false
+
+[node name="CoinsLabel" type="Label" parent="MainControl" unique_id=713291803]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 93.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0.9019608, 0.7137255, 0.36862746, 1)
+theme_override_font_sizes/font_size = 18
+text = "Coins = 0"
+
+[node name="WaveLabel" type="Label" parent="MainControl" unique_id=966189924]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 108.0
+offset_right = 93.0
+offset_bottom = 131.0
+theme_override_font_sizes/font_size = 18
+text = "Wave = 1"

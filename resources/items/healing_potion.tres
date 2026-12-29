@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://jwdhatyhyuxs"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_1llj2"]
+
+[resource]
+script = ExtResource("1_1llj2")
+item_name = "Healing Potion"
+description = "Heals 30 points of health"
+price = 8
+effect = 2
+amount = 30
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

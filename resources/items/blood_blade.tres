@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://bahg7xn6fm8c0"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_uets4"]
+
+[resource]
+script = ExtResource("1_uets4")
+item_name = "Blood Blade"
+description = "Increase damage by 15"
+rarity = 3
+price = 65
+amount = 15
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

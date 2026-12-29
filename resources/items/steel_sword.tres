@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://uiofsswsb8lc"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_s431c"]
+
+[resource]
+script = ExtResource("1_s431c")
+item_name = "Steel Sword"
+description = "Increase damage by 6"
+rarity = 1
+price = 25
+amount = 6
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

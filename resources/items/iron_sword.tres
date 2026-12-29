@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://cwqafpd8vk71f"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_e17m5"]
+
+[resource]
+script = ExtResource("1_e17m5")
+item_name = "Iron Sword"
+description = "Increase damage by 3"
+amount = 3
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

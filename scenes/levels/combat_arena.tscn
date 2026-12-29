@@ -7,6 +7,18 @@
 [ext_resource type="PackedScene" uid="uid://bfq1t3lfu0ksc" path="res://scenes/ui/hud.tscn" id="3_nx8ig"]
 [ext_resource type="Script" uid="uid://b0ipm4weowglq" path="res://scenes/levels/enemy_spawner.gd" id="6_2wh6m"]
 [ext_resource type="Script" uid="uid://x360gdp4j8fb" path="res://scenes/levels/wave_manager.gd" id="7_btjph"]
+[ext_resource type="Script" uid="uid://b8p25t1bvrfe4" path="res://scenes/levels/shop_manager.gd" id="8_mjiyq"]
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="9_sjpq6"]
+[ext_resource type="Resource" uid="uid://cwqafpd8vk71f" path="res://resources/items/iron_sword.tres" id="10_41j2e"]
+[ext_resource type="Resource" uid="uid://c0b744a7wbv8p" path="res://resources/items/leather_armor.tres" id="11_lmr80"]
+[ext_resource type="Resource" uid="uid://jwdhatyhyuxs" path="res://resources/items/healing_potion.tres" id="12_4ff0o"]
+[ext_resource type="Resource" uid="uid://dfeevtekl7uo5" path="res://resources/items/hunter_boots.tres" id="13_np5at"]
+[ext_resource type="Resource" uid="uid://uiofsswsb8lc" path="res://resources/items/steel_sword.tres" id="14_254p7"]
+[ext_resource type="Resource" uid="uid://cj2icqrwugvl6" path="res://resources/items/royal_armor.tres" id="15_4e1vq"]
+[ext_resource type="Resource" uid="uid://bahg7xn6fm8c0" path="res://resources/items/blood_blade.tres" id="16_ucoaw"]
+[ext_resource type="Resource" uid="uid://drflsojm0asmx" path="res://resources/items/ashen_crown.tres" id="17_3o7ak"]
+[ext_resource type="PackedScene" uid="uid://blp028udmvmtq" path="res://scenes/ui/shop_ui.tscn" id="18_41j2e"]
+[ext_resource type="Script" uid="uid://bds66m63cbdrc" path="res://scenes/ui/shop_ui.gd" id="19_lmr80"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_k0akp"]
 vertices = PackedVector2Array(228, 164, 359.8672, 229.02344, -363.71094, 229.96875, 156, 164, -156, 164, 156, 92, -228, 164, 228, -92, 228, -164, 357.10938, -231.89063, -357.27344, -228.10156, 156, -164, -228, 92, -156, 92, 156, -92, -156, -92, -156, -164, -228, -164, -228, -92, 228, 92)
@@ -124,15 +136,6 @@ polygon = PackedVector2Array(-384, -256, 384, -256, 384, 256, -384, 256)
 [node name="BasicEnemy" parent="Enemies" unique_id=338982115 instance=ExtResource("3_2wh6m")]
 position = Vector2(-298, -172)
 
-[node name="BasicEnemy2" parent="Enemies" unique_id=1001681638 instance=ExtResource("3_2wh6m")]
-position = Vector2(-300, 124)
-
-[node name="BasicEnemy3" parent="Enemies" unique_id=560717598 instance=ExtResource("3_2wh6m")]
-position = Vector2(261, -196)
-
-[node name="BasicEnemy4" parent="Enemies" unique_id=1580672628 instance=ExtResource("3_2wh6m")]
-position = Vector2(282, 118)
-
 [node name="Knight" parent="." unique_id=1275033015 instance=ExtResource("2_f572d")]
 
 [node name="HUD" parent="." unique_id=2085452831 instance=ExtResource("3_nx8ig")]
@@ -160,3 +163,10 @@ position = Vector2(320, 192)
 
 [node name="WaveManager" type="Node" parent="." unique_id=172362385]
 script = ExtResource("7_btjph")
+
+[node name="ShopManager" type="Node" parent="." unique_id=1474938509]
+script = ExtResource("8_mjiyq")
+item_pool = Array[ExtResource("9_sjpq6")]([ExtResource("10_41j2e"), ExtResource("11_lmr80"), ExtResource("12_4ff0o"), ExtResource("13_np5at"), ExtResource("14_254p7"), ExtResource("15_4e1vq"), ExtResource("16_ucoaw"), ExtResource("17_3o7ak")])
+
+[node name="ShopUI" parent="." unique_id=501867071 instance=ExtResource("18_41j2e")]
+script = ExtResource("19_lmr80")

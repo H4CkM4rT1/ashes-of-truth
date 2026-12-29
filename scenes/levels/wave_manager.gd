@@ -7,6 +7,10 @@ enum State {
 	COMPLETED
 }
 
+signal coins_changed(amount: int)
+signal wave_changed(wave: int)
+
+@onready var shop_ui = $"../ShopUI"
 @export var preparation_duration: float = 3.0
 @export var spawn_interval: float = 0.8
 @export var base_enemy_count: int = 3
@@ -18,6 +22,7 @@ var current_state: State = State.PREPARATION
 var current_wave: int = 1
 var enemies_to_spawn: int = 0
 var state_timer: float = 0.0
+var coins: int = 500
 
 func _ready() -> void:
 	start_wave()
@@ -35,7 +40,8 @@ func _physics_process(delta: float) -> void:
 		State.SPAWNING:
 			state_timer -= delta
 			if state_timer <= 0:
-				enemy_spawner.spawn_enemy(current_wave)
+				var enemy = enemy_spawner.spawn_enemy(current_wave)
+				enemy.enemy_defeated.connect(add_coins)
 				enemies_to_spawn -= 1
 				state_timer = spawn_interval
 				if enemies_to_spawn <= 0:
@@ -52,13 +58,32 @@ func start_wave() -> void:
 	current_state = State.PREPARATION
 	state_timer = preparation_duration
 	
+	wave_changed.emit(current_wave)
+	
 	print("preparando oleada", current_wave)
 	print("enemigos", enemies_to_spawn)
 
 func complete_wave() -> void:
 	current_state = State.COMPLETED
 	
-	print("oleada completada", current_wave)
+	print("oleada completada: ", current_wave)
 	
+	shop_ui.open_shop()
+
+func next_wave() -> void:
 	current_wave += 1
 	start_wave()
+
+func add_coins(amount: int) -> void:
+	coins += amount
+	coins_changed.emit(coins)
+	print("coins ", coins)
+
+func spend_coins(amount: int) -> bool:
+	if amount < 0 or coins < amount:
+		return false
+	
+	coins -= amount
+	coins_changed.emit(coins)
+	
+	return true

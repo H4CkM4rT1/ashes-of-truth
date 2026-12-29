@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://c0b744a7wbv8p"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_6bpwm"]
+
+[resource]
+script = ExtResource("1_6bpwm")
+item_name = "Leather Armor"
+description = "Increase max health by 15"
+effect = 1
+amount = 15
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

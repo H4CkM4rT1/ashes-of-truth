@@ -8,11 +8,11 @@ var original_color: Color
 @export var knockback_friction: float = 900.0
 var knockback_velocity: Vector2 = Vector2.ZERO
 
-func _ready():
+func _ready() -> void:
 	health = max_health
 	original_color = sprite.modulate
 	
-func take_damage(amount: int, attacker_position: Vector2):
+func take_damage(amount: int, attacker_position: Vector2) -> void:
 	health -= amount
 	
 	if health <= 0:
@@ -24,12 +24,12 @@ func take_damage(amount: int, attacker_position: Vector2):
 		hit_flash()
 
 
-func hit_flash():
+func hit_flash() -> void:
 	sprite.modulate = Color.WHITE
 	await get_tree().create_timer(0.1).timeout
 	sprite.modulate = original_color
 	
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	velocity = knockback_velocity
 	move_and_slide()
 	

@@ -31,11 +31,11 @@ var is_invulnerable: bool = false
 var blink_timer: float = 0.0
 var is_dead: bool = false
 
-func _ready():
+func _ready() -> void:
 	health = max_health
 	print(health)
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	if is_dead:
 		return
 	if cooldown_timer > 0:
@@ -104,15 +104,15 @@ func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 		hit_stop()
 		screen_shake()
 
-func hit_stop():
+func hit_stop() -> void:
 	Engine.time_scale = 0.1
 	await get_tree().create_timer(0.06, true, false, true).timeout
 	Engine.time_scale = 1.0
 
-func screen_shake():
+func screen_shake() -> void:
 	shake_timer = shake_duration
 
-func take_damage(amount: int):
+func take_damage(amount: int) -> void:
 	if is_invulnerable or is_dead:
 		return
 	health = maxi(health - amount, 0)
@@ -124,11 +124,11 @@ func take_damage(amount: int):
 	else:
 		start_invulnerability()
 
-func start_invulnerability():
+func start_invulnerability() -> void:
 	is_invulnerable = true
 	invulnerability_timer = invulnerability_duration
 
-func update_invulnerability_visual(delta: float):
+func update_invulnerability_visual(delta: float) -> void:
 	if is_invulnerable:
 		blink_timer -= delta
 		
@@ -143,7 +143,7 @@ func update_invulnerability_visual(delta: float):
 		sprite.modulate.a = 1.0
 		blink_timer = 0.0
 
-func die():
+func die() -> void:
 	is_dead = true
 	is_dashing = false
 	is_attacking = false
@@ -162,4 +162,17 @@ func get_dash_progress() -> float:
 		return 1.0
 	var progress: float = 1.0 - (cooldown_timer / dash_cooldown)
 	return clampf(progress, 0.0, 1.0)
-	
+
+func apply_item(item: ShopItem):
+	match item.effect:
+		ShopItem.Effect.DAMAGE:
+			attack_damage += item.amount
+		ShopItem.Effect.MAX_HEALTH:
+			max_health += item.amount
+			health += item.amount
+			health_changed.emit(health, max_health)
+		ShopItem.Effect.HEAL:
+			health = mini(health + item.amount, max_health)
+			health_changed.emit(health, max_health)
+		ShopItem.Effect.SPEED:
+			speed += item.amount

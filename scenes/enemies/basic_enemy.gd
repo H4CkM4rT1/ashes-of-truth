@@ -8,6 +8,9 @@ enum State {
 	RECOVERY
 }
 
+signal enemy_defeated(reward: int)
+
+@export var coin_reward: int = 5
 @export var max_health: int = 100
 var health: int
 @onready var sprite: Sprite2D = $Sprite2D
@@ -43,9 +46,13 @@ func _ready() -> void:
 	state_color = original_color
 	
 func take_damage(amount: int, attacker_position: Vector2) -> void:
+	if health <= 0:
+		return
+	
 	health -= amount
 	
 	if health <= 0:
+		enemy_defeated.emit(coin_reward)
 		queue_free()
 	
 	else: 
