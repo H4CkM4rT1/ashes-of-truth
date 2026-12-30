@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dikbxgiyak8hr"]
+
+[ext_resource type="Script" uid="uid://bb3onwht5qmxh" path="res://scenes/ui/game_over_ui.gd" id="1_i5oy2"]
+
+[node name="GameOverUI" type="CanvasLayer" unique_id=1224645480]
+process_mode = 3
+layer = 20
+script = ExtResource("1_i5oy2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=620123461]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03529412, 0.03529412, 0.0627451, 0.8627451)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=260832355]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=456824009]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=2109403923]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1851324801]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72156864, 0.2509804, 0.2509804, 1)
+theme_override_font_sizes/font_size = 42
+text = "YOU DIED"
+horizontal_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=359443342]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=941816590]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1919080277]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RecordLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=294641194]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="NewRecordLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=534890625]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.7137255, 0.36862746, 1)
+text = "NEW RECORD!"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=381399319]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+text = "TRY AGAIN"

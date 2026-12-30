@@ -23,8 +23,18 @@ var current_wave: int = 1
 var enemies_to_spawn: int = 0
 var state_timer: float = 0.0
 var coins: int = 500
+var enemies_defeated: int = 0
+var total_coins_earned: int = 0
+var best_wave: int = 0
+@onready var game_over_ui = $"../GameOverUI"
+
+const SAVE_PATH: String = "user://records.cfg"
 
 func _ready() -> void:
+	load_record()
+	
+	player.player_defeated.connect(on_player_defeated)
+	
 	start_wave()
 
 func _physics_process(delta: float) -> void:
@@ -41,7 +51,7 @@ func _physics_process(delta: float) -> void:
 			state_timer -= delta
 			if state_timer <= 0:
 				var enemy = enemy_spawner.spawn_enemy(current_wave)
-				enemy.enemy_defeated.connect(add_coins)
+				enemy.enemy_defeated.connect(on_enemy_defeated)
 				enemies_to_spawn -= 1
 				state_timer = spawn_interval
 				if enemies_to_spawn <= 0:
@@ -59,14 +69,9 @@ func start_wave() -> void:
 	state_timer = preparation_duration
 	
 	wave_changed.emit(current_wave)
-	
-	print("preparando oleada", current_wave)
-	print("enemigos", enemies_to_spawn)
 
 func complete_wave() -> void:
 	current_state = State.COMPLETED
-	
-	print("oleada completada: ", current_wave)
 	
 	shop_ui.open_shop()
 
@@ -76,8 +81,9 @@ func next_wave() -> void:
 
 func add_coins(amount: int) -> void:
 	coins += amount
+	total_coins_earned += amount
 	coins_changed.emit(coins)
-	print("coins ", coins)
+
 
 func spend_coins(amount: int) -> bool:
 	if amount < 0 or coins < amount:
@@ -87,3 +93,47 @@ func spend_coins(amount: int) -> bool:
 	coins_changed.emit(coins)
 	
 	return true
+
+func on_enemy_defeated(reward: int):
+	enemies_defeated += 1
+	add_coins(reward)
+
+func save_record() -> void:
+	var config = ConfigFile.new()
+	
+	config.set_value("records", "best_wave", best_wave)
+	
+	var error = config.save(SAVE_PATH)
+	
+	if error != OK:
+		push_error("Could not save record")
+	else:
+		print("Record saved successfully")
+
+func load_record() -> void:
+	var config = ConfigFile.new()
+	
+	var error = config.load(SAVE_PATH)
+	
+	if error == OK:
+		best_wave = config.get_value("records", "best_wave", 0)
+		print("Best wave: ", best_wave)
+	elif error != ERR_FILE_NOT_FOUND:
+		push_warning("Could not load record")
+		
+
+func on_player_defeated() -> void:
+	var new_record: bool = false
+	
+	if current_wave > best_wave:
+		best_wave = current_wave
+		new_record = true
+		save_record()
+	
+	game_over_ui.show_game_over(
+		current_wave,
+		enemies_defeated,
+		total_coins_earned,
+		best_wave,
+		new_record
+	)

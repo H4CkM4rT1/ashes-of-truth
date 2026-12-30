@@ -1,5 +1,6 @@
 extends CharacterBody2D
 signal health_changed(current_health: int, maximum_health: int)
+signal player_defeated
 
 var speed: float = 150.0
 var last_direction: Vector2 = Vector2.DOWN
@@ -144,16 +145,24 @@ func update_invulnerability_visual(delta: float) -> void:
 		blink_timer = 0.0
 
 func die() -> void:
+	if is_dead:
+		return
+	
 	is_dead = true
 	is_dashing = false
 	is_attacking = false
 	is_invulnerable = false
+	
 	velocity = Vector2.ZERO
+	
 	attack_hitbox.set_deferred("monitoring", false)
+	
 	sprite.modulate = Color.GRAY
-	print("Player defeated")
+	
 	shake_timer = 0.0
 	camera.offset = Vector2.ZERO
+	
+	player_defeated.emit()
 
 func get_dash_progress() -> float:
 	if is_dashing:

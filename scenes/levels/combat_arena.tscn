@@ -18,7 +18,7 @@
 [ext_resource type="Resource" uid="uid://bahg7xn6fm8c0" path="res://resources/items/blood_blade.tres" id="16_ucoaw"]
 [ext_resource type="Resource" uid="uid://drflsojm0asmx" path="res://resources/items/ashen_crown.tres" id="17_3o7ak"]
 [ext_resource type="PackedScene" uid="uid://blp028udmvmtq" path="res://scenes/ui/shop_ui.tscn" id="18_41j2e"]
-[ext_resource type="Script" uid="uid://bds66m63cbdrc" path="res://scenes/ui/shop_ui.gd" id="19_lmr80"]
+[ext_resource type="PackedScene" uid="uid://dikbxgiyak8hr" path="res://scenes/ui/game_over_ui.tscn" id="19_lmr80"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_k0akp"]
 vertices = PackedVector2Array(228, 164, 359.8672, 229.02344, -363.71094, 229.96875, 156, 164, -156, 164, 156, 92, -228, 164, 228, -92, 228, -164, 357.10938, -231.89063, -357.27344, -228.10156, 156, -164, -228, 92, -156, 92, 156, -92, -156, -92, -156, -164, -228, -164, -228, -92, 228, 92)
@@ -169,4 +169,5 @@ script = ExtResource("8_mjiyq")
 item_pool = Array[ExtResource("9_sjpq6")]([ExtResource("10_41j2e"), ExtResource("11_lmr80"), ExtResource("12_4ff0o"), ExtResource("13_np5at"), ExtResource("14_254p7"), ExtResource("15_4e1vq"), ExtResource("16_ucoaw"), ExtResource("17_3o7ak")])
 
 [node name="ShopUI" parent="." unique_id=501867071 instance=ExtResource("18_41j2e")]
-script = ExtResource("19_lmr80")
+
+[node name="GameOverUI" parent="." unique_id=1224645480 instance=ExtResource("19_lmr80")]
