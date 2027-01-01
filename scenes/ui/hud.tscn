@@ -8,6 +8,9 @@ bg_color = Color(0.16078432, 0.14509805, 0.16862746, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h022r"]
 bg_color = Color(0.61960787, 0.20392157, 0.23137255, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtqtc"]
+bg_color = Color(0.48111975, 0.5840996, 0.895636, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x15ge"]
 bg_color = Color(0.16078432, 0.14509805, 0.16862746, 1)
 
@@ -44,6 +47,27 @@ layout_mode = 0
 offset_right = 241.0
 offset_bottom = 23.0
 text = "100 / 100 HP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ManaBar" type="ProgressBar" parent="MainControl" unique_id=1303750406]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 605.0
+offset_right = 264.0
+offset_bottom = 629.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_gss2c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rtqtc")
+step = 0.1
+value = 100.0
+show_percentage = false
+
+[node name="ManaLabel" type="Label" parent="MainControl/ManaBar" unique_id=356646730]
+layout_mode = 0
+offset_right = 241.0
+offset_bottom = 23.0
+text = "100 / 100 MA"
 horizontal_alignment = 1
 vertical_alignment = 1
 

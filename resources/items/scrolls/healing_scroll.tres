@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://b1wgm11g3kpnk"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_6lplo"]
+[ext_resource type="Resource" uid="uid://b0sl6usa1bfq" path="res://resources/spells/heal.tres" id="2_4ri3t"]
+
+[resource]
+script = ExtResource("1_6lplo")
+item_name = "Healing Scroll"
+description = "Grants one use of heal. Costs 20 mana"
+effect = 6
+amount = 1
+spell = ExtResource("2_4ri3t")
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

@@ -6,8 +6,9 @@ extends CanvasLayer
 @onready var items_container: HBoxContainer = $CenterContainer/PanelContainer/VBoxContainer/ItemsContainer
 @onready var continue_button: Button = $CenterContainer/PanelContainer/VBoxContainer/ContinueButton
 var item_buttons: Array[Button] = []
+var sold_slots: Array[int] = []
 
-func _ready() -> void:
+func _ready():
 	hide()
 	
 	for child in items_container.get_children():
@@ -19,7 +20,9 @@ func _ready() -> void:
 	
 	continue_button.pressed.connect(close_shop)
 
-func open_shop() -> void:
+func open_shop():
+	sold_slots.clear()
+	
 	shop_manager.generate_shop()
 	
 	update_shop()
@@ -27,24 +30,41 @@ func open_shop() -> void:
 	show()
 	get_tree().paused = true
 
-func update_shop() -> void:
+func update_shop():
 	coins_label.text = "Coins: " + str(wave_manager.coins)
 	
 	for i in range(item_buttons.size()):
 		var button = item_buttons[i]
 		
+		button.disabled = false
+		button.self_modulate = Color.WHITE
+		button.tooltip_text = ""
+		
 		if i >= shop_manager.current_offers.size():
-			button.text = "UNAVALIABLE"
+			button.text = "UNAVAILABLE"
 			button.disabled = true
+			button.self_modulate = Color.GRAY
 			continue
 		
 		var item = shop_manager.current_offers[i]
 		
 		if item == null:
-			button.text = "SOLD"
+			if sold_slots.has(i):
+				button.text = "SOLD"
+			else:
+				button.text = "UNAVAILABLE"
+			
 			button.disabled = true
 			button.self_modulate = Color.GRAY
 			continue
+		
+		var description: String = item.description
+		
+		if item.effect == ShopItem.Effect.GRIMOIRE:
+			var refund: int = shop_manager.get_scroll_refund(item.spell)
+			
+			if refund > 0:
+				description += "\nRefund: +%d coins" % refund
 		
 		button.text = "%s\n\n%s\n\n%s\n\n%d coins" % [
 			item.item_name,
@@ -54,23 +74,22 @@ func update_shop() -> void:
 		]
 		
 		button.self_modulate = get_rarity_color(item.rarity)
-		button.disabled = wave_manager.coins < item.price
 		
-		if item.effect == ShopItem.Effect.HEAL:
-			if shop_manager.player.health >= shop_manager.player.max_health:
-				button.disabled = true
+		if not shop_manager.can_buy_item(item):
+			button.disabled = true
+			button.tooltip_text = "Cannot use this item"
+		
+		elif wave_manager.coins < item.price:
+			button.disabled = true
+			button.tooltip_text = "Not enough coins"
 
-func buy_item(index: int) -> void:
-	print("boton presionado: ", index)
-	print("dinero disponible: ", wave_manager.coins)
-	
+func buy_item(index: int):
 	if shop_manager.buy_item(index):
-		print("compra exitosa")
-		update_shop()
-	else:
-		print("compra rechazada")
+		sold_slots.append(index)
+	
+	update_shop()
 
-func close_shop() -> void:
+func close_shop():
 	hide()
 	get_tree().paused = false
 	wave_manager.next_wave()

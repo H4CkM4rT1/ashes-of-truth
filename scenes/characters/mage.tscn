@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ddkmnsybgygrx"]
+
+[ext_resource type="Script" uid="uid://y81fkracxmkf" path="res://scenes/characters/mage.gd" id="1_516ak"]
+[ext_resource type="Texture2D" uid="uid://dvwtp25yhh3pv" path="res://icon.svg" id="1_janu0"]
+[ext_resource type="Resource" uid="uid://b0sl6usa1bfq" path="res://resources/spells/heal.tres" id="2_0fhyx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_516ak"]
+radius = 80.0
+
+[node name="Mage" type="CharacterBody2D" unique_id=2023247535]
+collision_layer = 128
+motion_mode = 1
+script = ExtResource("1_516ak")
+heal_spells = ExtResource("2_0fhyx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1275934694]
+modulate = Color(0.67745495, 0.00038514228, 0.6876274, 1)
+texture = ExtResource("1_janu0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=363749236]
+shape = SubResource("CircleShape2D_516ak")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1360855210]
+path_desired_distance = 4.0
+target_desired_distance = 45.0

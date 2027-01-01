@@ -5,20 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://bnp2suyuroffo" path="res://scenes/enviroment/pillars.tscn" id="2_nx8ig"]
 [ext_resource type="PackedScene" uid="uid://de6a4d0r0dsbp" path="res://scenes/enemies/basic_enemy.tscn" id="3_2wh6m"]
 [ext_resource type="PackedScene" uid="uid://bfq1t3lfu0ksc" path="res://scenes/ui/hud.tscn" id="3_nx8ig"]
+[ext_resource type="PackedScene" uid="uid://ddkmnsybgygrx" path="res://scenes/characters/mage.tscn" id="5_4ff0o"]
 [ext_resource type="Script" uid="uid://b0ipm4weowglq" path="res://scenes/levels/enemy_spawner.gd" id="6_2wh6m"]
 [ext_resource type="Script" uid="uid://x360gdp4j8fb" path="res://scenes/levels/wave_manager.gd" id="7_btjph"]
 [ext_resource type="Script" uid="uid://b8p25t1bvrfe4" path="res://scenes/levels/shop_manager.gd" id="8_mjiyq"]
 [ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="9_sjpq6"]
-[ext_resource type="Resource" uid="uid://cwqafpd8vk71f" path="res://resources/items/iron_sword.tres" id="10_41j2e"]
-[ext_resource type="Resource" uid="uid://c0b744a7wbv8p" path="res://resources/items/leather_armor.tres" id="11_lmr80"]
-[ext_resource type="Resource" uid="uid://jwdhatyhyuxs" path="res://resources/items/healing_potion.tres" id="12_4ff0o"]
-[ext_resource type="Resource" uid="uid://dfeevtekl7uo5" path="res://resources/items/hunter_boots.tres" id="13_np5at"]
-[ext_resource type="Resource" uid="uid://uiofsswsb8lc" path="res://resources/items/steel_sword.tres" id="14_254p7"]
-[ext_resource type="Resource" uid="uid://cj2icqrwugvl6" path="res://resources/items/royal_armor.tres" id="15_4e1vq"]
-[ext_resource type="Resource" uid="uid://bahg7xn6fm8c0" path="res://resources/items/blood_blade.tres" id="16_ucoaw"]
-[ext_resource type="Resource" uid="uid://drflsojm0asmx" path="res://resources/items/ashen_crown.tres" id="17_3o7ak"]
 [ext_resource type="PackedScene" uid="uid://blp028udmvmtq" path="res://scenes/ui/shop_ui.tscn" id="18_41j2e"]
 [ext_resource type="PackedScene" uid="uid://dikbxgiyak8hr" path="res://scenes/ui/game_over_ui.tscn" id="19_lmr80"]
+[ext_resource type="Resource" uid="uid://b1wgm11g3kpnk" path="res://resources/items/scrolls/healing_scroll.tres" id="20_mm7br"]
+[ext_resource type="Resource" uid="uid://dlwilfdi7mkh3" path="res://resources/items/potions/small_mana_potion.tres" id="22_e6vs3"]
+[ext_resource type="Resource" uid="uid://cr0hety8qltnd" path="res://resources/items/grimoires/healing_grimoire.tres" id="23_j7ral"]
+[ext_resource type="Resource" uid="uid://d3jkk4oxpj0h3" path="res://resources/items/relics/heart_of_the_arcane.tres" id="24_3irsf"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_k0akp"]
 vertices = PackedVector2Array(228, 164, 359.8672, 229.02344, -363.71094, 229.96875, 156, 164, -156, 164, 156, 92, -228, 164, 228, -92, 228, -164, 357.10938, -231.89063, -357.27344, -228.10156, 156, -164, -228, 92, -156, 92, 156, -92, -156, -92, -156, -164, -228, -164, -228, -92, 228, 92)
@@ -138,6 +135,10 @@ position = Vector2(-298, -172)
 
 [node name="Knight" parent="." unique_id=1275033015 instance=ExtResource("2_f572d")]
 
+[node name="Mage" parent="." unique_id=2023247535 instance=ExtResource("5_4ff0o")]
+position = Vector2(-32, -31)
+scale = Vector2(0.15, 0.15)
+
 [node name="HUD" parent="." unique_id=2085452831 instance=ExtResource("3_nx8ig")]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=575229084 groups=["navigation_geometry"]]
@@ -166,7 +167,7 @@ script = ExtResource("7_btjph")
 
 [node name="ShopManager" type="Node" parent="." unique_id=1474938509]
 script = ExtResource("8_mjiyq")
-item_pool = Array[ExtResource("9_sjpq6")]([ExtResource("10_41j2e"), ExtResource("11_lmr80"), ExtResource("12_4ff0o"), ExtResource("13_np5at"), ExtResource("14_254p7"), ExtResource("15_4e1vq"), ExtResource("16_ucoaw"), ExtResource("17_3o7ak")])
+item_pool = Array[ExtResource("9_sjpq6")]([ExtResource("20_mm7br"), ExtResource("23_j7ral"), ExtResource("22_e6vs3"), ExtResource("24_3irsf")])
 
 [node name="ShopUI" parent="." unique_id=501867071 instance=ExtResource("18_41j2e")]
 

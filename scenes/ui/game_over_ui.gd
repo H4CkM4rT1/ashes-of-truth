@@ -8,7 +8,7 @@ extends CanvasLayer
 @onready var new_record_label: Label = container.get_node("NewRecordLabel")
 @onready var restart_button: Button = container.get_node("RestartButton")
 
-func _ready() -> void:
+func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	
@@ -32,7 +32,7 @@ func show_game_over(
 	show()
 	get_tree().paused = true
 
-func restart_game() -> void:
+func restart_game():
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	

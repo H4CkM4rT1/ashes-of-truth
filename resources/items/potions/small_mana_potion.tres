@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://dlwilfdi7mkh3"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_qq0nx"]
+
+[resource]
+script = ExtResource("1_qq0nx")
+item_name = "Small Mana Potion"
+description = "Restores 20 mana"
+price = 5
+effect = 4
+amount = 20
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

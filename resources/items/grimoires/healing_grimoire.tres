@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://cr0hety8qltnd"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_omjcw"]
+[ext_resource type="Resource" uid="uid://b0sl6usa1bfq" path="res://resources/spells/heal.tres" id="2_b7jiw"]
+
+[resource]
+script = ExtResource("1_omjcw")
+item_name = "Healing Grimoire"
+description = "Learn Heal for the rest of this run"
+rarity = 3
+price = 80
+effect = 7
+amount = 1
+spell = ExtResource("2_b7jiw")
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

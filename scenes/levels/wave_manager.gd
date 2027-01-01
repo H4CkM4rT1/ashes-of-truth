@@ -22,7 +22,7 @@ var current_state: State = State.PREPARATION
 var current_wave: int = 1
 var enemies_to_spawn: int = 0
 var state_timer: float = 0.0
-var coins: int = 500
+var coins: int = 1000
 var enemies_defeated: int = 0
 var total_coins_earned: int = 0
 var best_wave: int = 0
@@ -30,14 +30,14 @@ var best_wave: int = 0
 
 const SAVE_PATH: String = "user://records.cfg"
 
-func _ready() -> void:
+func _ready():
 	load_record()
 	
 	player.player_defeated.connect(on_player_defeated)
 	
 	start_wave()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(delta: float):
 	if player.is_dead:
 		return
 	
@@ -62,7 +62,7 @@ func _physics_process(delta: float) -> void:
 		State.COMPLETED:
 			pass
 
-func start_wave() -> void:
+func start_wave():
 	enemies_to_spawn = base_enemy_count + ((current_wave - 1) * enemies_per_wave)
 	
 	current_state = State.PREPARATION
@@ -70,16 +70,16 @@ func start_wave() -> void:
 	
 	wave_changed.emit(current_wave)
 
-func complete_wave() -> void:
+func complete_wave():
 	current_state = State.COMPLETED
 	
 	shop_ui.open_shop()
 
-func next_wave() -> void:
+func next_wave():
 	current_wave += 1
 	start_wave()
 
-func add_coins(amount: int) -> void:
+func add_coins(amount: int):
 	coins += amount
 	total_coins_earned += amount
 	coins_changed.emit(coins)
@@ -98,7 +98,7 @@ func on_enemy_defeated(reward: int):
 	enemies_defeated += 1
 	add_coins(reward)
 
-func save_record() -> void:
+func save_record():
 	var config = ConfigFile.new()
 	
 	config.set_value("records", "best_wave", best_wave)
@@ -110,7 +110,7 @@ func save_record() -> void:
 	else:
 		print("Record saved successfully")
 
-func load_record() -> void:
+func load_record():
 	var config = ConfigFile.new()
 	
 	var error = config.load(SAVE_PATH)
@@ -122,7 +122,7 @@ func load_record() -> void:
 		push_warning("Could not load record")
 		
 
-func on_player_defeated() -> void:
+func on_player_defeated():
 	var new_record: bool = false
 	
 	if current_wave > best_wave:
@@ -137,3 +137,10 @@ func on_player_defeated() -> void:
 		best_wave,
 		new_record
 	)
+
+func refund_coins(amount: int):
+	if amount <= 0:
+		return
+	
+	coins += amount
+	coins_changed.emit(coins)

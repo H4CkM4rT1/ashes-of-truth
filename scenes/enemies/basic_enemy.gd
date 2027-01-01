@@ -39,13 +39,13 @@ var attack_direction: Vector2 = Vector2.ZERO
 @export var path_update_interval: float = 0.2
 var path_update_timer: float = 0.0
 
-func _ready() -> void:
+func _ready():
 	health = max_health
 	original_color = sprite.modulate
 	player = get_tree().get_first_node_in_group("player")
 	state_color = original_color
 	
-func take_damage(amount: int, attacker_position: Vector2) -> void:
+func take_damage(amount: int, attacker_position: Vector2):
 	if health <= 0:
 		return
 	
@@ -61,14 +61,14 @@ func take_damage(amount: int, attacker_position: Vector2) -> void:
 		hit_flash()
 
 
-func hit_flash() -> void:
+func hit_flash():
 	is_flashing = true
 	sprite.modulate = Color.WHITE
 	await get_tree().create_timer(0.1).timeout
 	is_flashing = false
 	sprite.modulate = state_color
 	
-func _physics_process(delta) -> void:
+func _physics_process(delta):
 	if state_timer > 0:
 		state_timer -= delta
 	var chase_velocity: Vector2 = Vector2.ZERO
@@ -101,7 +101,7 @@ func _physics_process(delta) -> void:
 	
 	knockback_velocity = knockback_velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
 	
-func change_state(new_state: State) -> void:
+func change_state(new_state: State):
 	if current_state == new_state:
 		return
 	
@@ -134,7 +134,7 @@ func change_state(new_state: State) -> void:
 		sprite.modulate = state_color
 
 
-func _on_attack_hitbox_area_entered(area: Area2D) -> void:
+func _on_attack_hitbox_area_entered(area: Area2D):
 	
 	var target = area.get_parent()
 	

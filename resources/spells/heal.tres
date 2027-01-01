@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://b0sl6usa1bfq"]
+
+[ext_resource type="Script" uid="uid://bg6dj5r4c41iv" path="res://scripts/magics/spell_data.gd" id="1_6yjqw"]
+
+[resource]
+script = ExtResource("1_6yjqw")
+spell_name = "Heal"
+description = "Restores 30 health points."
+metadata/_custom_type_script = "uid://bg6dj5r4c41iv"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItem" format=3 uid="uid://doxq0jspdr8yh"]
+
+[ext_resource type="Script" uid="uid://dlbn2uvqekasi" path="res://scripts/shop/shop_item.gd" id="1_senp0"]
+
+[resource]
+script = ExtResource("1_senp0")
+item_name = "Mana Crystal"
+description = "Increase maximum mana by 25"
+rarity = 2
+price = 30
+effect = 5
+amount = 25
+metadata/_custom_type_script = "uid://dlbn2uvqekasi"

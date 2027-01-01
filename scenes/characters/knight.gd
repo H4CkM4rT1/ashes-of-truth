@@ -32,11 +32,11 @@ var is_invulnerable: bool = false
 var blink_timer: float = 0.0
 var is_dead: bool = false
 
-func _ready() -> void:
+func _ready():
 	health = max_health
 	print(health)
 
-func _physics_process(delta) -> void:
+func _physics_process(delta):
 	if is_dead:
 		return
 	if cooldown_timer > 0:
@@ -94,7 +94,7 @@ func _physics_process(delta) -> void:
 	move_and_slide()
 
 
-func _on_attack_hitbox_area_entered(area: Area2D) -> void:
+func _on_attack_hitbox_area_entered(area: Area2D):
 	if is_dead:
 		return
 	
@@ -105,15 +105,15 @@ func _on_attack_hitbox_area_entered(area: Area2D) -> void:
 		hit_stop()
 		screen_shake()
 
-func hit_stop() -> void:
+func hit_stop():
 	Engine.time_scale = 0.1
 	await get_tree().create_timer(0.06, true, false, true).timeout
 	Engine.time_scale = 1.0
 
-func screen_shake() -> void:
+func screen_shake():
 	shake_timer = shake_duration
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int):
 	if is_invulnerable or is_dead:
 		return
 	health = maxi(health - amount, 0)
@@ -125,11 +125,18 @@ func take_damage(amount: int) -> void:
 	else:
 		start_invulnerability()
 
-func start_invulnerability() -> void:
+func heal(amount: int):
+	if is_dead:
+		return
+	
+	health = min(health + amount, max_health)
+	health_changed.emit(health, max_health)
+
+func start_invulnerability():
 	is_invulnerable = true
 	invulnerability_timer = invulnerability_duration
 
-func update_invulnerability_visual(delta: float) -> void:
+func update_invulnerability_visual(delta: float):
 	if is_invulnerable:
 		blink_timer -= delta
 		
@@ -144,7 +151,7 @@ func update_invulnerability_visual(delta: float) -> void:
 		sprite.modulate.a = 1.0
 		blink_timer = 0.0
 
-func die() -> void:
+func die():
 	if is_dead:
 		return
 	
